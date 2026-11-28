@@ -1,0 +1,178 @@
+<div class="create-reservation-page">
+  <div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-7">
+      <!-- Back Navigation -->
+      <div class="mb-3">
+        <a href="/reservations" class="btn btn-outline-secondary btn-sm">
+          <i class="bi bi-arrow-left me-1"></i> Back to Reservations
+        </a>
+      </div>
+
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white py-3 border-bottom">
+          <div class="d-flex align-items-center">
+            <div class="rounded-3 bg-teal text-white p-2 me-3 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+              <i class="bi bi-calendar-plus fs-5"></i>
+            </div>
+            <div>
+              <h5 class="card-title mb-0 fw-bold text-dark">Create New Reservation</h5>
+              <small class="text-muted">Enter client details and reservation period for room booking.</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-body p-4">
+          <!-- Overlap / General Conflict Alert -->
+          <% if (errors && errors.conflict) { %>
+            <div class="alert alert-danger d-flex align-items-start shadow-sm mb-4" role="alert">
+              <i class="bi bi-exclamation-octagon-fill me-2 fs-5 mt-1 text-danger"></i>
+              <div>
+                <strong>Double-Booking Conflict Detected!</strong>
+                <div class="mt-1"><%= errors.conflict %></div>
+              </div>
+            </div>
+          <% } %>
+
+          <form action="/reservations" method="POST" novalidate id="reservationForm">
+            <!-- Client Name -->
+            <div class="mb-3">
+              <label for="clientName" class="form-label fw-semibold text-dark">
+                Client Name <span class="text-danger">*</span>
+              </label>
+              <div class="input-group">
+                <span class="input-group-text bg-light"><i class="bi bi-person"></i></span>
+                <input
+                  type="text"
+                  id="clientName"
+                  name="clientName"
+                  class="form-control <%= errors && errors.clientName ? 'is-invalid' : '' %>"
+                  placeholder="e.g. Waleed, Emad"
+                  value="<%= formData && formData.clientName ? formData.clientName : '' %>"
+                  required
+                >
+                <% if (errors && errors.clientName) { %>
+                  <div class="invalid-feedback"><%= errors.clientName %></div>
+                <% } %>
+              </div>
+            </div>
+
+            <!-- Room Selection -->
+            <div class="mb-3">
+              <label for="roomId" class="form-label fw-semibold text-dark">
+                Select Room <span class="text-danger">*</span>
+              </label>
+              <div class="input-group">
+                <span class="input-group-text bg-light"><i class="bi bi-door-open"></i></span>
+                <select
+                  id="roomId"
+                  name="roomId"
+                  class="form-select <%= errors && errors.roomId ? 'is-invalid' : '' %>"
+                  required
+                >
+                  <option value="">-- Choose a Room (101 to 200) --</option>
+                  <% if (rooms && rooms.length > 0) { %>
+                    <% rooms.forEach(room => { %>
+                      <option
+                        value="<%= room._id %>"
+                        <%= (formData && formData.roomId && formData.roomId.toString() === room._id.toString()) ? 'selected' : '' %>
+                      >
+                        Room <%= room.roomName %>
+                      </option>
+                    <% }); %>
+                  <% } %>
+                </select>
+                <% if (errors && errors.roomId) { %>
+                  <div class="invalid-feedback"><%= errors.roomId %></div>
+                <% } %>
+              </div>
+            </div>
+
+            <!-- Date Range: Check-in & Check-out -->
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6">
+                <label for="start" class="form-label fw-semibold text-dark">
+                  Check-in Date <span class="text-danger">*</span>
+                </label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="bi bi-calendar-event"></i></span>
+                  <input
+                    type="date"
+                    id="start"
+                    name="start"
+                    class="form-control <%= errors && errors.start ? 'is-invalid' : '' %>"
+                    value="<%= formData && formData.start ? formData.start : '' %>"
+                    required
+                  >
+                  <% if (errors && errors.start) { %>
+                    <div class="invalid-feedback"><%= errors.start %></div>
+                  <% } %>
+                </div>
+                <div class="form-text small">Arrival date (room occupied from this day).</div>
+              </div>
+
+              <div class="col-sm-6">
+                <label for="end" class="form-label fw-semibold text-dark">
+                  Check-out Date <span class="text-danger">*</span>
+                </label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="bi bi-calendar-check"></i></span>
+                  <input
+                    type="date"
+                    id="end"
+                    name="end"
+                    class="form-control <%= errors && errors.end ? 'is-invalid' : '' %>"
+                    value="<%= formData && formData.end ? formData.end : '' %>"
+                    required
+                  >
+                  <% if (errors && errors.end) { %>
+                    <div class="invalid-feedback"><%= errors.end %></div>
+                  <% } %>
+                </div>
+                <div class="form-text small">Departure date (room vacated for next guest).</div>
+              </div>
+            </div>
+
+            <!-- Payment Amount (EGP) -->
+            <div class="mb-4">
+              <label for="payment" class="form-label fw-semibold text-dark">
+                Payment Amount (EGP) <span class="text-danger">*</span>
+              </label>
+              <div class="input-group">
+                <span class="input-group-text bg-light fw-bold text-dark">EGP</span>
+                <input
+                  type="number"
+                  id="payment"
+                  name="payment"
+                  min="0"
+                  step="50"
+                  class="form-control <%= errors && errors.payment ? 'is-invalid' : '' %>"
+                  placeholder="e.g. 1500"
+                  value="<%= formData && formData.payment !== undefined ? formData.payment : '' %>"
+                  required
+                >
+                <% if (errors && errors.payment) { %>
+                  <div class="invalid-feedback"><%= errors.payment %></div>
+                <% } %>
+              </div>
+              <div class="form-text small">Enter positive amount in Egyptian Pounds (EGP).</div>
+            </div>
+
+            <!-- Booking Rule Notice -->
+            <div class="alert alert-light border small text-muted mb-4">
+              <i class="bi bi-info-circle me-1 text-teal"></i>
+              <strong>Booking Interval Rule:</strong> The interval is <code>[check-in, check-out)</code>. Check-in is inclusive, check-out is exclusive. Another booking can safely begin on this reservation's checkout date.
+            </div>
+
+            <!-- Submit & Cancel Buttons -->
+            <div class="d-flex justify-content-end gap-2">
+              <a href="/reservations" class="btn btn-outline-secondary">Cancel</a>
+              <button type="submit" class="btn btn-teal px-4 shadow-sm" id="submitBtn">
+                <i class="bi bi-check2-circle me-1"></i> Confirm Reservation
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,31 @@
+<div class="error-page py-5 text-center">
+  <div class="row justify-content-center">
+    <div class="col-md-7">
+      <div class="card border-0 shadow-sm p-4 p-md-5">
+        <div class="mb-3 text-danger">
+          <i class="bi bi-exclamation-octagon fs-1" style="font-size: 4rem !important;"></i>
+        </div>
+        <h1 class="display-5 fw-bold text-dark"><%= typeof statusCode !== 'undefined' ? statusCode : 500 %></h1>
+        <h4 class="fw-semibold text-danger mb-3">Internal Server Error</h4>
+        <p class="text-muted mb-4">
+          <%= typeof message !== 'undefined' ? message : 'An unexpected error occurred while processing your request. Please try again later.' %>
+        </p>
+
+        <% if (typeof errorDetails !== 'undefined' && errorDetails) { %>
+          <div class="text-start bg-light p-3 rounded mb-4 text-secondary small overflow-auto" style="max-height: 200px;">
+            <pre class="mb-0"><code><%= errorDetails %></code></pre>
+          </div>
+        <% } %>
+
+        <div>
+          <a href="/dashboard" class="btn btn-teal px-4 me-2">
+            <i class="bi bi-house-door me-1"></i> Return to Dashboard
+          </a>
+          <button onclick="window.history.back()" class="btn btn-outline-secondary px-3">
+            <i class="bi bi-arrow-left me-1"></i> Go Back
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

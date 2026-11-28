@@ -1,0 +1,252 @@
+<div class="dashboard-page">
+  <!-- Page Header -->
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-2">
+    <div>
+      <h2 class="h3 fw-bold text-dark mb-1">Operational Dashboard</h2>
+      <p class="text-muted mb-0">Real-time room occupancy, reservations, and daily hotel activity.</p>
+    </div>
+    <div class="d-flex gap-2">
+      <a href="/rooms" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-door-open me-1"></i> View All Rooms
+      </a>
+      <a href="/reservations/new" class="btn btn-teal btn-sm shadow-sm">
+        <i class="bi bi-plus-circle me-1"></i> Create Reservation
+      </a>
+    </div>
+  </div>
+
+  <!-- Metric Statistics Cards (6 Key Metrics) -->
+  <div class="row g-3 mb-4">
+    <!-- Total Rooms -->
+    <!-- <div class="col-sm-6 col-xl-2">
+      <div class="card stat-card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <span class="stat-label text-muted small fw-semibold text-uppercase">Total Rooms</span>
+            <div class="stat-icon-wrapper bg-primary-subtle text-primary">
+              <i class="bi bi-buildings"></i>
+            </div>
+          </div>
+          <h3 class="stat-value fw-bold mb-0 text-dark"><%= stats.totalRooms %></h3>
+          <small class="text-muted">Rooms 101 – 200</small>
+        </div>
+      </div>
+    </div> -->
+
+    <!-- Available Today -->
+    <!-- <div class="col-sm-6 col-xl-2">
+      <div class="card stat-card border-0 shadow-sm h-100 border-start border-success border-4">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <span class="stat-label text-muted small fw-semibold text-uppercase">Available Today</span>
+            <div class="stat-icon-wrapper bg-success-subtle text-success">
+              <i class="bi bi-check2-circle"></i>
+            </div>
+          </div>
+          <h3 class="stat-value fw-bold mb-0 text-success"><%= stats.availableRoomsToday %></h3>
+          <small class="text-muted">Ready for check-in</small>
+        </div>
+      </div>
+    </div> -->
+
+    <!-- Occupied Today -->
+    <!-- <div class="col-sm-6 col-xl-2">
+      <div class="card stat-card border-0 shadow-sm h-100 border-start border-teal border-4">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <span class="stat-label text-muted small fw-semibold text-uppercase">Occupied Today</span>
+            <div class="stat-icon-wrapper bg-teal-subtle text-teal">
+              <i class="bi bi-person-badge"></i>
+            </div>
+          </div>
+          <h3 class="stat-value fw-bold mb-0 text-teal"><%= stats.occupiedRoomsToday %></h3>
+          <small class="text-muted">Current guests</small>
+        </div>
+      </div>
+    </div> -->
+
+    <!-- Pending Reservations -->
+    <!-- <div class="col-sm-6 col-xl-2">
+      <div class="card stat-card border-0 shadow-sm h-100 border-start border-warning border-4">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <span class="stat-label text-muted small fw-semibold text-uppercase">Pending</span>
+            <div class="stat-icon-wrapper bg-warning-subtle text-warning">
+              <i class="bi bi-clock-history"></i>
+            </div>
+          </div>
+          <h3 class="stat-value fw-bold mb-0 text-warning"><%= stats.pendingReservationsCount %></h3>
+          <small class="text-muted">Upcoming stays</small>
+        </div>
+      </div>
+    </div> -->
+
+    <!-- Today's Check-ins -->
+    <!-- <div class="col-sm-6 col-xl-2">
+      <div class="card stat-card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <span class="stat-label text-muted small fw-semibold text-uppercase">Check-ins</span>
+            <div class="stat-icon-wrapper bg-info-subtle text-info">
+              <i class="bi bi-box-arrow-in-right"></i>
+            </div>
+          </div>
+          <h3 class="stat-value fw-bold mb-0 text-dark"><%= stats.todayCheckInsCount %></h3>
+          <small class="text-muted">Arriving today</small>
+        </div>
+      </div>
+    </div> -->
+
+    <!-- Today's Check-outs -->
+    <!-- <div class="col-sm-6 col-xl-2">
+      <div class="card stat-card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <span class="stat-label text-muted small fw-semibold text-uppercase">Check-outs</span>
+            <div class="stat-icon-wrapper bg-danger-subtle text-danger">
+              <i class="bi bi-box-arrow-right"></i>
+            </div>
+          </div>
+          <h3 class="stat-value fw-bold mb-0 text-dark"><%= stats.todayCheckOutsCount %></h3>
+          <small class="text-muted">Departing today</small>
+        </div>
+      </div>
+    </div>
+  </div> -->
+
+  <div class="row g-4">
+    <!-- Occupied Rooms Today Section -->
+    <div class="col-lg-5">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-header bg-white py-3 border-bottom d-flex align-items-center justify-content-between">
+          <div class="d-flex align-items-center">
+            <i class="bi bi-door-closed-fill text-teal me-2 fs-5"></i>
+            <h5 class="card-title mb-0 fw-semibold">Currently Occupied Rooms</h5>
+          </div>
+          <span class="badge bg-teal-subtle text-teal rounded-pill px-3 py-1">
+            <%= stats.occupiedRoomsList.length %> Occupied
+          </span>
+        </div>
+        <div class="card-body p-0">
+          <% if (stats.occupiedRoomsList && stats.occupiedRoomsList.length > 0) { %>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th scope="col" class="ps-3">Room</th>
+                    <th scope="col">Guest Name</th>
+                    <th scope="col">Checkout</th>
+                    <th scope="col" class="text-end pe-3">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% stats.occupiedRoomsList.forEach(item => { %>
+                    <tr>
+                      <td class="ps-3">
+                        <span class="badge bg-dark fw-bold px-2 py-1">#<%= item.roomName %></span>
+                      </td>
+                      <td>
+                        <div class="fw-semibold text-dark"><%= item.reservation ? item.reservation.clientName : 'Occupied' %></div>
+                      </td>
+                      <td>
+                        <small class="text-muted"><%= item.reservation ? item.reservation.end : '-' %></small>
+                      </td>
+                      <td class="text-end pe-3">
+                        <a href="/rooms/<%= item.roomId %>" class="btn btn-outline-secondary btn-sm py-0 px-2" title="View Room">
+                          <i class="bi bi-eye"></i>
+                        </a>
+                      </td>
+                    </tr>
+                  <% }); %>
+                </tbody>
+              </table>
+            </div>
+          <% } else { %>
+            <div class="text-center py-5 px-3">
+              <div class="empty-icon text-muted mb-2">
+                <i class="bi bi-check-circle fs-1 text-success opacity-75"></i>
+              </div>
+              <h6 class="fw-semibold text-dark mb-1">No Occupied Rooms Today</h6>
+              <p class="text-muted small mb-3">All rooms are currently vacant and available for booking.</p>
+              <a href="/reservations/new" class="btn btn-sm btn-teal">Create New Reservation</a>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Reservations Table -->
+    <div class="col-lg-7">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-header bg-white py-3 border-bottom d-flex align-items-center justify-content-between">
+          <div class="d-flex align-items-center">
+            <i class="bi bi-journal-text text-teal me-2 fs-5"></i>
+            <h5 class="card-title mb-0 fw-semibold">Recent Reservations</h5>
+          </div>
+          <a href="/reservations" class="btn btn-link text-decoration-none btn-sm p-0 text-teal fw-semibold">
+            View All <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+        <div class="card-body p-0">
+          <% if (stats.recentReservations && stats.recentReservations.length > 0) { %>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th scope="col" class="ps-3">Client</th>
+                    <th scope="col">Room</th>
+                    <th scope="col">Dates</th>
+                    <th scope="col">Payment</th>
+                    <th scope="col">Status</th>
+                    <th scope="col" class="text-end pe-3">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% stats.recentReservations.forEach(res => { %>
+                    <tr>
+                      <td class="ps-3">
+                        <div class="fw-semibold text-dark"><%= res.clientName %></div>
+                      </td>
+                      <td>
+                        <span class="badge bg-light text-dark border">#<%= res.roomName %></span>
+                      </td>
+                      <td>
+                        <div class="small">
+                          <span class="text-dark"><%= res.start %></span>
+                          <span class="text-muted">&rarr;</span>
+                          <span class="text-dark"><%= res.end %></span>
+                        </div>
+                      </td>
+                      <td>
+                        <span class="fw-semibold small"><%= Number(res.payment).toLocaleString() %> EGP</span>
+                      </td>
+                      <td>
+                        <span class="badge-status <%= res.badgeClass %>">
+                          <%= res.computedStatus %>
+                        </span>
+                      </td>
+                      <td class="text-end pe-3">
+                        <a href="/reservations/<%= res.roomId %>/<%= res._id %>" class="btn btn-outline-teal btn-sm py-0 px-2" title="Details">
+                          <i class="bi bi-eye"></i>
+                        </a>
+                      </td>
+                    </tr>
+                  <% }); %>
+                </tbody>
+              </table>
+            </div>
+          <% } else { %>
+            <div class="text-center py-5 px-3">
+              <div class="empty-icon text-muted mb-2">
+                <i class="bi bi-calendar-x fs-1 opacity-50"></i>
+              </div>
+              <h6 class="fw-semibold text-dark mb-1">No Reservations Found</h6>
+              <p class="text-muted small mb-3">There are no reservation records in the database yet.</p>
+              <a href="/reservations/new" class="btn btn-sm btn-teal">Create First Reservation</a>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

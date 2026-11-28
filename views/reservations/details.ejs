@@ -1,0 +1,119 @@
+<div class="reservation-details-page">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <!-- Back Buttons -->
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <a href="/reservations" class="btn btn-outline-secondary btn-sm">
+          <i class="bi bi-arrow-left me-1"></i> Back to Reservations
+        </a>
+        <a href="/rooms/<%= reservation.roomId %>" class="btn btn-outline-teal btn-sm">
+          <i class="bi bi-door-open me-1"></i> View Room <%= reservation.roomName %>
+        </a>
+      </div>
+
+      <!-- Main Details Card -->
+      <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white py-3 border-bottom d-flex align-items-center justify-content-between">
+          <div class="d-flex align-items-center">
+            <div class="rounded-3 bg-teal text-white p-2 me-3 d-flex align-items-center justify-content-center" style="width: 44px; height: 44px;">
+              <i class="bi bi-calendar2-check fs-4"></i>
+            </div>
+            <div>
+              <h5 class="card-title mb-0 fw-bold text-dark">Reservation Details</h5>
+              <small class="text-muted">ID: <%= reservation._id %></small>
+            </div>
+          </div>
+          <span class="badge-status <%= reservation.badgeClass %> fs-7">
+            <%= reservation.computedStatus %>
+          </span>
+        </div>
+
+        <div class="card-body p-4">
+          <div class="row g-4 mb-4">
+            <!-- Client & Room -->
+            <div class="col-sm-6">
+              <label class="text-muted small text-uppercase fw-semibold mb-1 d-block">Client Name</label>
+              <div class="fs-5 fw-bold text-dark"><%= reservation.clientName %></div>
+            </div>
+
+            <div class="col-sm-6">
+              <label class="text-muted small text-uppercase fw-semibold mb-1 d-block">Assigned Room</label>
+              <div class="fs-5 fw-bold text-dark">
+                <span class="badge bg-dark px-3 py-2">Room <%= reservation.roomName %></span>
+              </div>
+            </div>
+
+            <!-- Stay Period -->
+            <div class="col-sm-6">
+              <label class="text-muted small text-uppercase fw-semibold mb-1 d-block">Check-in Date</label>
+              <div class="d-flex align-items-center text-dark">
+                <i class="bi bi-box-arrow-in-right text-teal me-2 fs-5"></i>
+                <span class="fs-6 fw-semibold"><%= reservation.start %></span>
+              </div>
+            </div>
+
+            <div class="col-sm-6">
+              <label class="text-muted small text-uppercase fw-semibold mb-1 d-block">Check-out Date</label>
+              <div class="d-flex align-items-center text-dark">
+                <i class="bi bi-box-arrow-right text-danger me-2 fs-5"></i>
+                <span class="fs-6 fw-semibold"><%= reservation.end %></span>
+              </div>
+            </div>
+
+            <!-- Payment -->
+            <div class="col-sm-6">
+              <label class="text-muted small text-uppercase fw-semibold mb-1 d-block">Payment Amount</label>
+              <div class="fs-4 fw-bold text-teal">
+                <%= Number(reservation.payment).toLocaleString() %> <small class="fs-6 text-muted">EGP</small>
+              </div>
+            </div>
+
+            <!-- Database Status -->
+            <div class="col-sm-6">
+              <label class="text-muted small text-uppercase fw-semibold mb-1 d-block">Database Status Value</label>
+              <div>
+                <code><%= reservation.rawStatus || reservation.status %></code>
+                <% if (reservation.computedStatus !== (reservation.rawStatus || reservation.status)) { %>
+                  <small class="text-muted ms-1">(Effective today: <%= reservation.computedStatus %>)</small>
+                <% } %>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cancellation Section -->
+          <div class="border-top pt-4 mt-2 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
+            <div>
+              <% if (reservation.computedStatus === 'cancelled') { %>
+                <span class="badge bg-danger-subtle text-danger px-3 py-2 border border-danger-subtle">
+                  <i class="bi bi-x-circle-fill me-1"></i> This reservation was cancelled and does not block availability.
+                </span>
+              <% } else if (reservation.computedStatus === 'done') { %>
+                <span class="badge bg-secondary-subtle text-secondary px-3 py-2 border border-secondary-subtle">
+                  <i class="bi bi-archive-fill me-1"></i> Historical reservation completed. Past stays cannot be cancelled.
+                </span>
+              <% } else { %>
+                <span class="text-muted small">
+                  <i class="bi bi-shield-check text-success me-1"></i> Active reservation. Room <%= reservation.roomName %> is reserved for this guest.
+                </span>
+              <% } %>
+            </div>
+
+            <% if (reservation.computedStatus !== 'cancelled' && reservation.computedStatus !== 'done') { %>
+              <form
+                action="/reservations/<%= reservation.roomId %>/<%= reservation._id %>/cancel"
+                method="POST"
+                class="cancel-reservation-form m-0"
+                data-client="<%= reservation.clientName %>"
+                data-room="<%= reservation.roomName %>"
+              >
+                <button type="submit" class="btn btn-outline-danger">
+                  <i class="bi bi-x-circle me-1"></i> Cancel Reservation
+                </button>
+              </form>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

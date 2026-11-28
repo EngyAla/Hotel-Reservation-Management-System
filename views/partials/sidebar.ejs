@@ -1,0 +1,50 @@
+<nav id="sidebar" class="sidebar">
+  <div class="sidebar-header d-flex align-items-center px-3 py-3 border-bottom border-secondary border-opacity-25">
+    <div class="brand-icon me-2 rounded-3 bg-teal d-flex align-items-center justify-content-center text-white">
+      <i class="bi bi-building fs-4"></i>
+    </div>
+    <div class="brand-text">
+      <h5 class="mb-0 text-white fw-bold">Grand Hotel</h5>
+      <small class="text-teal-light">Management Dashboard</small>
+    </div>
+  </div>
+
+  <div class="sidebar-nav py-3">
+    <div class="nav-section-title px-3 mb-2 text-uppercase text-muted fs-7 fw-semibold">Navigation</div>
+    <ul class="nav flex-column">
+      <li class="nav-item">
+        <a class="nav-link <%= (typeof path !== 'undefined' && (path === '/' || path === '/dashboard')) ? 'active' : '' %>" href="/dashboard">
+          <i class="bi bi-speedometer2 me-2"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link <%= (typeof path !== 'undefined' && path === '/rooms') ? 'active' : '' %>" href="/rooms">
+          <i class="bi bi-door-open me-2"></i>
+          <span>Rooms</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link <%= (typeof path !== 'undefined' && path === '/reservations') ? 'active' : '' %>" href="/reservations">
+          <i class="bi bi-calendar-check me-2"></i>
+          <span>Reservations</span>
+        </a>
+      </li>
+      <li class="nav-item mt-2">
+        <a class="nav-link nav-btn-highlight <%= (typeof path !== 'undefined' && path === '/reservations/new') ? 'active' : '' %>" href="/reservations/new">
+          <i class="bi bi-plus-circle-fill me-2 text-teal"></i>
+          <span>New Reservation</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="sidebar-system-info mt-5 px-3 pt-3 border-top border-secondary border-opacity-25 text-muted small">
+      <div class="d-flex align-items-center mb-1">
+        <span class="status-dot bg-success me-2"></span>
+        <span class="text-white-50">System: Online</span>
+      </div>
+      <div class="text-white-50">Rooms Managed: 100</div>
+      <div class="text-white-50">Currency: EGP</div>
+    </div>
+  </div>
+</nav>

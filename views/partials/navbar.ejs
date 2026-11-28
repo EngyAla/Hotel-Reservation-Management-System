@@ -1,0 +1,39 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom top-navbar px-3 py-2 sticky-top">
+  <div class="container-fluid p-0">
+    <!-- Mobile sidebar toggler -->
+    <button class="btn btn-outline-secondary d-md-none me-2" type="button" id="sidebarToggle" aria-label="Toggle navigation">
+      <i class="bi bi-list fs-5"></i>
+    </button>
+
+    <!-- Page Title -->
+    <div class="d-flex align-items-center">
+      <h4 class="page-header-title mb-0 fw-semibold text-dark"><%= typeof pageTitle !== 'undefined' ? pageTitle : 'Hotel Management' %></h4>
+    </div>
+
+    <!-- Right items -->
+    <div class="ms-auto d-flex align-items-center gap-3">
+      <!-- Current Date Indicator -->
+      <div class="d-none d-sm-flex align-items-center text-muted small bg-light px-3 py-1 rounded-pill border">
+        <i class="bi bi-calendar3 me-2 text-teal"></i>
+        <span id="currentDateDisplay"><%= new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) %></span>
+      </div>
+
+      <!-- Quick Action -->
+      <a href="/reservations/new" class="btn btn-teal btn-sm d-flex align-items-center shadow-sm">
+        <i class="bi bi-plus-lg me-1"></i>
+        <span class="d-none d-md-inline">Book Room</span>
+      </a>
+
+      <!-- Staff Profile Indicator -->
+      <div class="d-flex align-items-center border-start ps-3 ms-2">
+        <div class="avatar bg-teal-subtle text-teal rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 36px; height: 36px; font-weight: 600;">
+          <i class="bi bi-person-fill"></i>
+        </div>
+        <div class="d-none d-lg-block text-start">
+          <div class="fw-semibold small text-dark">Staff Portal</div>
+          <div class="text-muted text-xs">Receptionist</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
